@@ -1,3 +1,3 @@
 """MCP Resources for Dropbox Sign API"""
 
-from . import signature_requests, templates
+from . import signature_requests, templates, teams
