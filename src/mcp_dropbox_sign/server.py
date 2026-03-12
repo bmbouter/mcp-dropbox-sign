@@ -1,0 +1,17 @@
+"""FastMCP server for Dropbox Sign MCP"""
+
+from fastmcp import FastMCP
+from .client import DropboxSignClient
+from .resources import signature_requests
+
+mcp = FastMCP("mcp-dropbox-sign")
+client = DropboxSignClient()
+
+# Register resources
+signature_requests.register_tools(mcp, client)
+# More resources will be registered here...
+
+
+def app():
+    """Entry point for MCP server"""
+    return mcp
