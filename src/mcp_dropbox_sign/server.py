@@ -2,13 +2,14 @@
 
 from fastmcp import FastMCP
 from .client import DropboxSignClient
-from .resources import signature_requests
+from .resources import signature_requests, templates
 
 mcp = FastMCP("mcp-dropbox-sign")
 client = DropboxSignClient()
 
 # Register resources
 signature_requests.register_tools(mcp, client)
+templates.register_tools(mcp, client)
 # More resources will be registered here...
 
 
