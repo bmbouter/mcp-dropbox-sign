@@ -2,7 +2,7 @@
 
 from fastmcp import FastMCP
 from .client import DropboxSignClient
-from .resources import signature_requests, templates, teams, accounts, events, documents, signers, reports, bulk
+from .resources import signature_requests, templates, teams, accounts, events, documents, signers, reports, bulk, workflows
 
 mcp = FastMCP("mcp-dropbox-sign")
 client = DropboxSignClient()
@@ -17,6 +17,7 @@ documents.register_tools(mcp, client)
 signers.register_tools(mcp, client)
 reports.register_tools(mcp, client)
 bulk.register_tools(mcp, client)
+workflows.register_tools(mcp, client)
 
 
 def app():
