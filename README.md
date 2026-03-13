@@ -2,6 +2,10 @@
 
 An MCP (Model Context Protocol) server for the Dropbox Sign API, built with FastMCP.
 
+<a href="https://glama.ai/mcp/servers/bmbouter/mcp-dropbox-sign">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/bmbouter/mcp-dropbox-sign/badge" alt="mcp-dropbox-sign MCP server" />
+</a>
+
 ## Features
 
 - **Signature Requests** — Create, get, list, cancel, remind
