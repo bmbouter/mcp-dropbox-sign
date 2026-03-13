@@ -23,3 +23,14 @@ workflows.register_tools(mcp, client)
 def app():
     """Entry point for MCP server"""
     return mcp
+
+
+if __name__ == "__main__":
+    """Run the MCP server"""
+    import asyncio
+
+    async def main():
+        async with mcp.server:
+            await mcp.server.wait_for_shutdown()
+
+    asyncio.run(main())
