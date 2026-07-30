@@ -3,20 +3,20 @@
 import base64
 import httpx
 from typing import Any, Dict, Optional
-from .config import DROPBOX_SIGN_API_KEY, DROPBOX_SIGN_BASE_URL
+from .config import DROPBOX_SIGN_BASE_URL, require_api_key
 
 
 class DropboxSignClient:
     """Client for Dropbox Sign API"""
 
-    def __init__(self, api_key: str = DROPBOX_SIGN_API_KEY, base_url: str = DROPBOX_SIGN_BASE_URL):
+    def __init__(self, api_key: Optional[str] = None, base_url: str = DROPBOX_SIGN_BASE_URL):
         self.api_key = api_key
         self.base_url = base_url
         self.client = httpx.Client(timeout=30.0)
 
     def _get_auth_header(self) -> str:
         """Generate Basic Auth header from API key"""
-        credentials = f"{self.api_key}:"
+        credentials = f"{require_api_key(self.api_key)}:"
         encoded = base64.b64encode(credentials.encode()).decode()
         return f"Basic {encoded}"
 
